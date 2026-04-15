@@ -6,7 +6,7 @@
 // yarn add cesium
 // 将cesium目录下的Build/Cesium4个目录拷贝到public，然后将widgets目录拷贝一份到src下
 import * as Cesium from "cesium";
-import "./Widgets/widgets.css";
+import "../Widgets/widgets.css";
 import { onMounted } from "vue";
 
 // 设置cesium token
