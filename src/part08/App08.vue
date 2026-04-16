@@ -6,7 +6,7 @@
 // yarn add cesium
 // 将cesium目录下的Build/Cesium4个目录拷贝到public，然后将widgets目录拷贝一份到src下
 import * as Cesium from "cesium";
-import "./Widgets/widgets.css";
+import "../Widgets/widgets.css";
 import { onMounted } from "vue";
 
 // 设置cesium token
@@ -40,29 +40,29 @@ onMounted(() => {
   // setview瞬间到达指定位置，视角
   // 生成position是天安门的位置
   var position = Cesium.Cartesian3.fromDegrees(116.393428, 39.90923, 100);
-  // viewer.camera.setView({
-  //   // 指定相机位置
-  //   destination: position,
-  //   // 指定相机视角
-  //   orientation: {
-  //     // 指定相机的朝向,偏航角
-  //     heading: Cesium.Math.toRadians(0),
-  //     // 指定相机的俯仰角,0度是竖直向上,-90度是向下
-  //     pitch: Cesium.Math.toRadians(-20),
-  //     // 指定相机的滚转角,翻滚角
-  //     roll: 0,
-  //   },
-  // });
-
-  // flyto,让相机飞往某个地方
-  viewer.camera.flyTo({
+  viewer.camera.setView({
+    // 指定相机位置
     destination: position,
+    // 指定相机视角
     orientation: {
+      // 指定相机的朝向,偏航角
       heading: Cesium.Math.toRadians(0),
+      // 指定相机的俯仰角,0度是竖直向上,-90度是向下
       pitch: Cesium.Math.toRadians(-20),
+      // 指定相机的滚转角,翻滚角
       roll: 0,
     },
   });
+
+  // flyto,让相机飞往某个地方
+  // viewer.camera.flyTo({
+  //   destination: position,
+  //   orientation: {
+  //     heading: Cesium.Math.toRadians(0),
+  //     pitch: Cesium.Math.toRadians(-20),
+  //     roll: 0,
+  //   },
+  // });
 
   // 通过按键移动相机
   document.addEventListener("keydown", (e) => {
