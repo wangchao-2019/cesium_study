@@ -8,8 +8,6 @@
 import * as Cesium from "cesium";
 
 import { onMounted } from "vue";
-import gsap from "gsap";
-import planeData from "@/assets/json/plane.json";
 
 // 设置cesium token
 Cesium.Ion.defaultAccessToken =
